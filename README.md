@@ -1,212 +1,130 @@
-# Let Me Ask Agents - Web Frontend
+# Let Me Ask Agents
 
-A modern React application for managing and joining rooms, built with TypeScript and modern web technologies.
+A modern Q&A application that allows users to create rooms, ask questions, and receive AI-powered answers. Features real-time audio recording capabilities for voice-based interactions.
 
-## 🚀 Features
+## Overview
 
-- **Room Management**: Browse and join available rooms
-- **Real-time Data**: Efficient data fetching with TanStack Query
-- **Modern UI**: Beautiful interface using shadcn/ui components
-- **Type Safety**: Full TypeScript support
-- **Responsive Design**: Mobile-first approach with Tailwind CSS
-- **Client-side Routing**: Smooth navigation with React Router
+Let Me Ask Agents is a web application built with React and TypeScript that enables users to:
 
-## 🛠️ Tech Stack
+- Create and manage question rooms
+- Submit text-based questions
+- Record audio for voice-based interactions
+- View and manage questions in real-time
 
-- **React 19** - UI library with latest features
-- **TypeScript** - Type safety and better developer experience
-- **Vite** - Fast build tool and development server
-- **React Router** - Client-side routing
-- **TanStack Query** - Server state management and caching
+The application uses a clean, modern interface with dark theme styling and responsive design.
+
+## Features
+
+- **Room Management**: Create rooms with custom names and descriptions
+- **Question System**: Submit and view questions in real-time
+- **Audio Recording**: Record audio clips for voice-based questions
+- **Real-time Updates**: Live question updates using React Query
+- **Responsive Design**: Mobile-friendly interface with Tailwind CSS
+- **Form Validation**: Client-side validation using Zod schemas
+- **Type Safety**: Full TypeScript implementation
+
+## Tech Stack
+
+### Frontend
+
+- **React 19** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool and dev server
+- **React Router DOM** - Client-side routing
+- **TanStack Query** - Data fetching and caching
+- **React Hook Form** - Form management
+- **Zod** - Schema validation
+
+### UI & Styling
+
 - **Tailwind CSS** - Utility-first CSS framework
-- **shadcn/ui** - High-quality UI components
-- **Lucide React** - Beautiful icon library
+- **Radix UI** - Accessible component primitives
+- **Lucide React** - Icon library
+- **Class Variance Authority** - Component variant management
 
-## 📁 Project Structure
+### Development
 
-```
-web/
-├── src/
-│   ├── components/
-│   │   └── ui/            # Reusable UI components (shadcn/ui)
-│   ├── pages/             # Page components
-│   │   ├── create-room.tsx # Home page with room list
-│   │   └── room.tsx       # Individual room page
-│   ├── lib/
-│   │   └── utils.ts       # Utility functions
-│   ├── app.tsx            # Main app component with routing
-│   ├── main.tsx           # Application entry point
-│   └── index.css          # Global styles
-├── public/                # Static assets
-├── package.json
-├── vite.config.ts         # Vite configuration
-└── tsconfig.json          # TypeScript configuration
-```
+- **Biome** - Linting and formatting
+- **Ultracite** - Code quality tools
 
-## 🚀 Getting Started
+## Setup
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js (v18 or higher)
 - npm or yarn
 
 ### Installation
 
-1. **Install dependencies**
-
-   ```bash
-   npm install
-   ```
-
-2. **Start the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-3. **Open your browser**
-   Navigate to `http://localhost:5173`
-
-## 📱 Available Scripts
-
-- `npm run dev` - Start development server with hot reload
-- `npm run build` - Build the application for production
-- `npm run preview` - Preview the production build locally
-
-## 🎨 UI Components
-
-This project uses shadcn/ui components built on top of Radix UI primitives:
-
-### Available Components
-
-- **Button** - Customizable button with variants
-- **Icons** - Lucide React icons (Loader2, etc.)
-
-### Adding New Components
+1. Clone the repository:
 
 ```bash
-npx shadcn@latest add [component-name]
+git clone [repository-url]
+cd let-me-ask-agents/web
 ```
 
-## 🔧 Key Features Explained
-
-### Data Fetching with TanStack Query
-
-The application uses TanStack Query for efficient server state management:
-
-```typescript
-const { data, isLoading } = useQuery({
-  queryKey: ["get-rooms"],
-  queryFn: async () => {
-    const response = await fetch("http://localhost:3333/rooms");
-    return response.json();
-  },
-});
-```
-
-**Benefits:**
-
-- **Automatic caching** - Reduces unnecessary API calls
-- **Background updates** - Keeps data fresh automatically
-- **Loading states** - Built-in loading and error handling
-- **Optimistic updates** - Better user experience
-
-### Client-side Routing
-
-React Router provides smooth navigation without page reloads:
-
-```typescript
-<Routes>
-  <Route element={<CreateRoom />} index />
-  <Route element={<Room />} path="/room/:roomId" />
-</Routes>
-```
-
-**Benefits:**
-
-- **Faster navigation** - No full page reloads
-- **Preserved state** - React state persists between routes
-- **Better UX** - Smooth transitions and loading states
-
-### Modern React Patterns
-
-- **React 19** - Latest React features and improvements
-- **TypeScript** - Full type safety across the application
-- **Custom hooks** - Reusable logic and state management
-- **Component composition** - Modular and maintainable code
-
-## 🎯 Pages
-
-### Home Page (`/`)
-
-- Lists all available rooms
-- Shows loading spinner while fetching data
-- Each room is a clickable link to join
-
-### Room Page (`/room/:roomId`)
-
-- Displays individual room details
-- Handles invalid room IDs with redirect
-
-## 🎨 Styling
-
-The project uses Tailwind CSS for styling:
-
-- **Utility-first** - Rapid UI development
-- **Responsive design** - Mobile-first approach
-- **Custom design system** - Consistent spacing and colors
-- **Dark mode ready** - Built-in dark mode support
-
-## 🔧 Development
-
-### Code Quality
-
-- **Biome** - Fast linting and formatting
-- **TypeScript** - Compile-time type checking
-- **ESLint** - Code quality rules
-
-### File Naming
-
-- Components: PascalCase (`CreateRoom.tsx`)
-- Pages: kebab-case (`create-room.tsx`)
-- Utilities: camelCase (`utils.ts`)
-
-## 🌐 API Integration
-
-The frontend communicates with a backend API:
-
-- **Base URL**: `http://localhost:3333`
-- **Endpoints**:
-  - `GET /rooms` - Fetch all available rooms
-
-## 🚀 Deployment
-
-### Build for Production
+2. Install dependencies:
 
 ```bash
-npm run build
+npm install
 ```
 
-The built files will be in the `dist/` directory, ready for deployment to any static hosting service.
+3. Start the development server:
+
+```bash
+npm run dev
+```
+
+4. Open [http://localhost:5173](http://localhost:5173) in your browser
 
 ### Environment Variables
 
-Create a `.env` file for environment-specific configuration:
+[TODO] Add environment variables configuration if needed
 
-```env
-VITE_API_URL=http://localhost:3333
+## Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build locally
+
+## Project Structure
+
+```
+src/
+├── components/          # Reusable UI components
+│   ├── ui/             # Base UI components (Button, Card, etc.)
+│   ├── create-room-form.tsx
+│   ├── question-form.tsx
+│   ├── question-item.tsx
+│   └── question-list.tsx
+├── pages/              # Page components
+│   ├── create-room.tsx
+│   ├── room.tsx
+│   └── record-room-audio.tsx
+├── http/               # API integration
+│   ├── types/          # TypeScript types for API
+│   └── use-*.ts        # React Query hooks
+├── lib/                # Utility functions
+└── app.tsx             # Main application component
 ```
 
-## 🤝 Contributing
+## API Integration
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Run the linter (`npm run lint`)
-5. Commit your changes (`git commit -m 'Add amazing feature'`)
-6. Push to the branch (`git push origin feature/amazing-feature`)
-7. Open a Pull Request
+The application integrates with a backend API for:
 
-## 📄 License
+- Room creation and management
+- Question submission and retrieval
+- Audio file uploads
 
-This project is part of the Let Me Ask Agents application.
+API endpoints:
+
+- `POST /rooms` - Create new room
+- `GET /rooms` - List all rooms
+- `POST /rooms/:id/questions` - Submit question
+- `GET /rooms/:id/questions` - Get room questions
+- `POST /rooms/:id/audio` - Upload audio file
+
+## Browser Support
+
+- Modern browsers with MediaRecorder API support
+- Audio recording requires HTTPS in production

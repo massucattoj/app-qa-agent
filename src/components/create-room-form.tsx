@@ -48,13 +48,12 @@ export function CreateRoomForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Create Room</CardTitle>
+        <CardTitle>Create room</CardTitle>
         <CardDescription>
-          Create a new room to start asking questions and receiving answers from
-          AI.
+          Create a new room to start asking questions and receiving AI-powered
+          answers.
         </CardDescription>
       </CardHeader>
-
       <CardContent>
         <Form {...createRoomForm}>
           <form
@@ -67,11 +66,11 @@ export function CreateRoomForm() {
               render={({ field }) => {
                 return (
                   <FormItem>
-                    <FormLabel>Room Name</FormLabel>
+                    <FormLabel>Room name</FormLabel>
                     <FormControl>
-                      <Input {...field} placeholder="Enter room name..." />
+                      <Input {...field} placeholder="Enter the room name..." />
                     </FormControl>
-                    <FormMessage /> {/* Error message if exists */}
+                    <FormMessage />
                   </FormItem>
                 )
               }}
@@ -85,16 +84,16 @@ export function CreateRoomForm() {
                   <FormItem>
                     <FormLabel>Description</FormLabel>
                     <FormControl>
-                      <Textarea {...field} className="resize-none" />
+                      <Textarea {...field} />
                     </FormControl>
-                    <FormMessage /> {/* Error message if exists */}
+                    <FormMessage />
                   </FormItem>
                 )
               }}
             />
 
             <Button className="w-full" type="submit">
-              Create Room
+              Create room
             </Button>
           </form>
         </Form>
