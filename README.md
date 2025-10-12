@@ -46,6 +46,8 @@ The application uses a clean, modern interface with dark theme styling and respo
 
 - **Biome** - Linting and formatting
 - **Ultracite** - Code quality tools
+- **Vitest** - Unit testing framework
+- **Testing Library** - React component testing utilities
 
 ## Setup
 
@@ -86,6 +88,8 @@ npm run dev
 - `npm run dev` - Start development server
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build locally
+- `npm test` - Run unit tests
+- `npm run test:watch` - Run tests in watch mode
 
 ## Project Structure
 
@@ -98,12 +102,18 @@ src/
 │   ├── question-item.tsx
 │   └── question-list.tsx
 ├── pages/              # Page components
-│   ├── create-room.tsx
+│   ├── login.tsx
+│   ├── register.tsx
+│   ├── rooms.tsx
 │   ├── room.tsx
 │   └── record-room-audio.tsx
+├── stores/              # State management
+│   └── auth-store.ts   # Authentication store
 ├── http/               # API integration
 │   ├── types/          # TypeScript types for API
 │   └── use-*.ts        # React Query hooks
+├── test/               # Test setup
+│   └── setup.ts        # Test configuration
 ├── lib/                # Utility functions
 └── app.tsx             # Main application component
 ```
@@ -123,6 +133,38 @@ API endpoints:
 - `POST /rooms/:id/questions` - Submit question
 - `GET /rooms/:id/questions` - Get room questions
 - `POST /rooms/:id/audio` - Upload audio file
+
+## Testing
+
+The application includes comprehensive unit tests using Vitest and Testing Library:
+
+### Test Coverage
+
+- **Authentication Store** - Login/logout functionality
+- **Login Form** - Form rendering and user interaction
+- **Register Form** - Form rendering and user interaction
+- **Component Tests** - UI component behavior
+
+### Running Tests
+
+```bash
+# Run all tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage
+npm run test:coverage
+```
+
+### Test Structure
+
+Tests follow a consistent pattern:
+- **Setup** - Mock dependencies and create test wrappers
+- **Render** - Render components with necessary providers
+- **Interact** - Simulate user interactions
+- **Assert** - Verify expected behavior
 
 ## Browser Support
 
