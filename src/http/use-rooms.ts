@@ -1,15 +1,28 @@
 import { useQuery } from "@tanstack/react-query";
 import type { GetRoomsResponse } from "./types/get-rooms-response";
+import { env } from "@/lib/env";
+import { useAuthStore } from "@/stores/auth-store";
 
 export function useRooms() {
+  const { token } = useAuthStore()
+  
   return useQuery({
     queryKey: ["get-rooms"],
     queryFn: async () => {
-      const response = await fetch("http://localhost:3333/rooms");
+      const response = await fetch(`${env.VITE_API_BASE_URL}/rooms`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
       const result: GetRoomsResponse = await response.json();
-
       return result;
     },
+    enabled: !!token, // Only run query if token exists
   });
 }
 

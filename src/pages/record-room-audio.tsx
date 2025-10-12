@@ -1,7 +1,8 @@
-/** biome-ignore-all lint/suspicious/noConsole: <Dev only> */
 import { useRef, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
+import { env } from '@/lib/env'
+import { useAuthStore } from '@/stores/auth-store'
 
 const isRecordingSupported =
   !!navigator.mediaDevices &&
@@ -14,6 +15,7 @@ type RoomParams = {
 
 export function RecordRoomAudio() {
   const params = useParams<RoomParams>()
+  const { token } = useAuthStore()
   const [isRecording, setIsRecording] = useState(false)
   const recorder = useRef<MediaRecorder | null>(null)
   const intervalRef = useRef<NodeJS.Timeout>(null)
@@ -36,15 +38,21 @@ export function RecordRoomAudio() {
     formData.append('file', audio, 'audio.webm')
 
     const response = await fetch(
-      `http://localhost:3333/rooms/${params.roomId}/audio`,
+      `${env.VITE_API_BASE_URL}/rooms/${params.roomId}/audio`,
       {
         method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
         body: formData,
       }
     )
 
-    const result = await response.json()
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
 
+    const result = await response.json()
     console.log(result)
   }
 

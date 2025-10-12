@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, DoorOpen } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useRooms } from '@/http/use-rooms'
 import { dayjs } from '@/lib/dayjs'
@@ -12,7 +12,7 @@ import {
 } from './ui/card'
 
 export function RoomList() {
-  const { data, isLoading } = useRooms()
+  const { data, isLoading, error } = useRooms()
 
   return (
     <Card>
@@ -27,7 +27,13 @@ export function RoomList() {
           <p className="text-muted-foreground text-sm">Loading rooms...</p>
         )}
 
-        {data?.map((room) => {
+        {error && (
+          <p className="text-red-500 text-sm">
+            Error loading rooms: {error.message}
+          </p>
+        )}
+
+        {data && Array.isArray(data) && data.map((room) => {
           return (
             <Link
               className="flex items-center justify-between rounded-lg border p-3 hover:bg-accent/50"
@@ -48,7 +54,7 @@ export function RoomList() {
               </div>
 
               <span className="flex items-center gap-1 text-sm">
-                Enter
+                <DoorOpen className="size-5" />
                 <ArrowRight className="size-3" />
               </span>
             </Link>

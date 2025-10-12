@@ -84,7 +84,7 @@ export function CreateRoomForm() {
                   <FormItem>
                     <FormLabel>Description</FormLabel>
                     <FormControl>
-                      <Textarea {...field} />
+                      <Textarea {...field} className="resize-none" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

@@ -2,25 +2,32 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { CreateQuestionRequest } from "./types/create-question-request";
 import type { CreateQuestionResponse } from "./types/create-question-response";
 import type { GetRoomQuestionsResponse } from "./types/get-room-questions-response";
+import { env } from "@/lib/env";
+import { useAuthStore } from "@/stores/auth-store";
 
 export function useCreateQuestion(roomId: string) {
   const queryClient = useQueryClient();
+  const { token } = useAuthStore();
 
   return useMutation({
     mutationFn: async (data: CreateQuestionRequest) => {
       const response = await fetch(
-        `http://localhost:3333/rooms/${roomId}/questions`,
+        `${env.VITE_API_BASE_URL}/rooms/${roomId}/questions`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            'Authorization': `Bearer ${token}`,
           },
           body: JSON.stringify(data),
         }
       );
 
-      const result: CreateQuestionResponse = await response.json();
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
 
+      const result: CreateQuestionResponse = await response.json();
       return result;
     },
 
