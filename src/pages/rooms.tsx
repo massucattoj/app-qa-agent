@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { useAuthStore } from '@/stores/auth-store'
 import { RoomList } from '@/components/room-list'
 import { CreateRoomForm } from '@/components/create-room-form'
+import { LogoutConfirmation } from '@/components/logout-confirmation'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useNavigate } from 'react-router-dom'
@@ -8,10 +10,26 @@ import { useNavigate } from 'react-router-dom'
 export function RoomsPage() {
   const { user, logout } = useAuthStore()
   const navigate = useNavigate()
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false)
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
 
-  function handleLogout() {
-    logout()
-    navigate('/login')
+  function handleLogoutClick() {
+    setShowLogoutDialog(true)
+  }
+
+  async function handleLogoutConfirm() {
+    setIsLoggingOut(true)
+    try {
+      logout()
+      navigate('/login')
+    } finally {
+      setIsLoggingOut(false)
+      setShowLogoutDialog(false)
+    }
+  }
+
+  function handleLogoutCancel() {
+    setShowLogoutDialog(false)
   }
 
   return (
@@ -25,7 +43,7 @@ export function RoomsPage() {
               Welcome back, {user?.name}!
             </p>
           </div>
-          <Button onClick={handleLogout} variant="outline">
+          <Button onClick={handleLogoutClick} variant="outline">
             Logout
           </Button>
         </div>
@@ -46,6 +64,14 @@ export function RoomsPage() {
         {/* Recent Rooms */}
         <RoomList />
       </div>
+
+      {/* Logout Confirmation Dialog */}
+      <LogoutConfirmation
+        isOpen={showLogoutDialog}
+        onClose={handleLogoutCancel}
+        onConfirm={handleLogoutConfirm}
+        isLoading={isLoggingOut}
+      />
     </div>
   )
 }
