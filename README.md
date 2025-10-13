@@ -97,11 +97,6 @@ VITE_API_BASE_URL=http://localhost:3333
 **Required Variables:**
 - `VITE_API_BASE_URL`: Backend API URL (default: http://localhost:3333)
 
-**Optional Variables:**
-- `VITE_APP_NAME`: Application name (default: Let Me Ask Agents)
-- `VITE_APP_VERSION`: Application version (default: 1.0.0)
-- `VITE_NODE_ENV`: Environment mode (development/production/test)
-
 ## Scripts
 
 - `npm run dev` - Start development server
