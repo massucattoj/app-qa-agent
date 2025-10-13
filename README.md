@@ -61,8 +61,8 @@ The application uses a clean, modern interface with dark theme styling and respo
 1. Clone the repository:
 
 ```bash
-git clone [repository-url]
-cd let-me-ask-agents/web
+git clone https://github.com/massucattoj/app-qa-agent
+cd app-qa-agent
 ```
 
 2. Install dependencies:
@@ -81,7 +81,31 @@ npm run dev
 
 ### Environment Variables
 
-[TODO] Add environment variables configuration if needed
+Create a `.env` file in the root directory:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` with your configuration:
+
+```env
+# API Configuration
+VITE_API_BASE_URL=http://localhost:3333
+
+# App Configuration
+VITE_APP_NAME=Let Me Ask Agents
+VITE_APP_VERSION=1.0.0
+VITE_NODE_ENV=development
+```
+
+**Required Variables:**
+- `VITE_API_BASE_URL`: Backend API URL (default: http://localhost:3333)
+
+**Optional Variables:**
+- `VITE_APP_NAME`: Application name (default: Let Me Ask Agents)
+- `VITE_APP_VERSION`: Application version (default: 1.0.0)
+- `VITE_NODE_ENV`: Environment mode (development/production/test)
 
 ## Scripts
 
