@@ -92,11 +92,6 @@ Edit `.env` with your configuration:
 ```env
 # API Configuration
 VITE_API_BASE_URL=http://localhost:3333
-
-# App Configuration
-VITE_APP_NAME=Let Me Ask Agents
-VITE_APP_VERSION=1.0.0
-VITE_NODE_ENV=development
 ```
 
 **Required Variables:**
