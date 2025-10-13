@@ -12,6 +12,7 @@ interface AuthState {
   user: User | null
   token: string | null
   isLoading: boolean
+  isInitialized: boolean
   login: (email: string, password: string) => Promise<void>
   register: (name: string, email: string, password: string) => Promise<void>
   logout: () => void
@@ -24,6 +25,7 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       token: null,
       isLoading: false,
+      isInitialized: false,
 
       login: async (email: string, password: string) => {
         set({ isLoading: true })
@@ -86,6 +88,13 @@ export const useAuthStore = create<AuthState>()(
     {
       name: 'auth-storage', // unique name for localStorage key
       partialize: (state) => ({ user: state.user, token: state.token }), // only persist user and token
+      onRehydrateStorage: () => (state) => {
+        // Always set initialized to true after rehydration, regardless of auth state
+        if (state) {
+          state.isInitialized = true
+          state.isLoading = false
+        }
+      },
     }
   )
 )

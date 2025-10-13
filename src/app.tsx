@@ -5,6 +5,7 @@ import { RegisterPage } from './pages/register'
 import { RoomsPage } from './pages/rooms'
 import { Room } from './pages/room'
 import { RecordRoomAudio } from './pages/record-room-audio'
+import { ProtectedLayout } from './layouts/protected-layout'
 
 const queryClient = new QueryClient()
 
@@ -13,11 +14,17 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
+          {/* Public routes */}
           <Route element={<LoginPage />} path="/login" />
           <Route element={<RegisterPage />} path="/register" />
-          <Route element={<RoomsPage />} path="/rooms" />
-          <Route element={<Room />} path="/room/:roomId" />
-          <Route element={<RecordRoomAudio />} path="/room/:roomId/audio" />
+          
+          {/* Protected routes using layout */}
+          <Route element={<ProtectedLayout />}>
+            <Route element={<RoomsPage />} path="/rooms" />
+            <Route element={<Room />} path="/room/:roomId" />
+            <Route element={<RecordRoomAudio />} path="/room/:roomId/audio" />
+          </Route>
+          
           {/* Redirect root to login */}
           <Route element={<LoginPage />} index />
         </Routes>
